@@ -22,3 +22,7 @@ tfoot tr {
     color: white;
     font-weight: 700;
 }
+
+tbody {
+    color: #023E8A;
+}
