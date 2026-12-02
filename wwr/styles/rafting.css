@@ -23,6 +23,7 @@
 body {
     font-family: var(--body-font);
     color: var(--primary-color);
+    background-color: #F8F7F4;
 }
 
 /* ========================================
@@ -108,36 +109,65 @@ nav a {
 
 .hero h1 {
     position: absolute;
-    color: var(--primary-color);
+    color: #ffffff;
     top: 20px;
     width: 100%;
     text-align: center;
     opacity: 0.7;
-    background-color: var(--accent2-color);
+    background-color: rgb(15, 23, 34);
     padding: 16px;
 }
 
 .hero article {
     position: absolute;
-    bottom: 5px;
-    left: 5px;
-    width: 50%;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 82%;
+    max-width: 700px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 95px;
+    grid-template-areas:
+        "title title"
+        "text image";
+    align-items: center;
     background-color: var(--primary-color);
-    color: white;
-    opacity: 0.9;
-    padding: 10px;
+    color: #ffffff;
+    padding: 8px 16px;
+    gap: 0 15px;
+    margin: 0;
+    border-radius: 8px;
 }
 
 .hero article h2 {
-    color: white;
+    grid-area: title;
+    color: #ffffff;
     text-align: center;
-    margin-bottom: 10px;
+    margin: 0;
+    padding: 0;
+    font-size: 1.3rem;
+    line-height: 1.1;
 }
 
 .hero article img {
-    float: right;
-    width: 125px;
-    margin: 0 0 15px 15px;
+    grid-area: image;
+    width: 95px;
+    height: auto;
+    float: none;
+    margin: 0;
+    border-radius: 6px;
+}
+
+.hero article p {
+    grid-area: text;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    text-align: left;
 }
 
 /* ========================================
@@ -149,25 +179,39 @@ nav a {
     grid-template-columns: repeat(3, 1fr);
     align-items: center;
     text-align: center;
-    row-gap: 5px;
+    row-gap: 10px;
+
+    background-color: #EAF7FA;
+    border: 1px solid #B7E4F0;
+    border-radius: 12px;
+
+    padding: 20px 15px;
+    margin: 2rem 1rem;
 }
 
 .history h2 {
     grid-column: 1 / 4;
     text-align: center;
     padding: 0;
-    margin: 0;
+    margin: 0 0 8px;
+    color: #023E8A;
+    font-size: 1.8rem;
 }
 
 .history img {
     width: 250px;
     height: auto;
     justify-self: center;
+    border-radius: 10px;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
 
 .history p {
     margin: 0 16px;
-    color: black;
+    padding: 0;
+    color: #252525;
+    line-height: 1.5;
 }
 
 /* ========================================
@@ -177,24 +221,50 @@ nav a {
 .adventures {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
+    gap: 12px;
     text-align: center;
+
+    background-color: #F8F7F4;
+    border: 1px solid #E5E2DC;
+    border-radius: 12px;
+
+    padding: 20px 12px;
+    margin: 2rem 1rem;
 }
 
 .adventures h2 {
-    grid-column: 1/6;
+    grid-column: 1 / 6;
     text-align: center;
+    color: #023E8A;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.adventures figure {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E2DC;
+    border-radius: 10px;
+    padding: 8px;
+    margin: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
 }
 
 .adventures img {
+    display: block;
     width: 100%;
     height: 120px;
+    object-fit: cover;
+    border-radius: 7px;
 }
 
 .adventures figcaption {
     text-align: center;
     font-weight: bold;
-    padding: 5px;
+    color: #023E8A;
+    padding: 8px 2px;
 }
 
 /* ========================================
@@ -207,6 +277,8 @@ footer {
     justify-content: space-between;
     align-items: center;
     padding: 10px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 1rem;
 }
 
 .socialmedia {
@@ -214,6 +286,7 @@ footer {
     display: flex;
     align-items: center;
     gap: 10px;
+    width: 28px;
 }
 
 .socialmedia a {
@@ -356,38 +429,62 @@ fieldset {
     cursor: pointer;
 }
 
-/* Employee profiles */
+/* ========================================
+   EMPLOYEE PROFILES
+======================================== */
 
 .employee-profile {
-    margin-top: 2.5rem;
-    background-color: #76ecbba6;
-    padding: 1rem;
+    margin: 2rem 1rem;
+    padding: 1.5rem;
+    background-color: #EAF7FA;
+    border: 1px solid #B7E4F0;
+    border-radius: 12px;
+
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
 .employee-profile h2 {
-    text-align: center;
     grid-column: 1 / -1;
-    margin-bottom: 1rem;
+    text-align: center;
+    color: #023E8A;
+    font-size: 1.8rem;
+    margin: 0 0 10px;
 }
 
 .profile {
     margin: 0;
+    padding: 12px;
     text-align: center;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E2DC;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
 }
 
 .profile img {
+    display: block;
     width: 100%;
     max-width: 256px;
     height: 256px;
     object-fit: cover;
+    border-radius: 8px;
+    margin: 0 auto;
 }
 
 .profile figcaption {
+    color: #023E8A;
     font-weight: bold;
-    padding: 8px;
+    text-align: center;
+    padding: 12px 5px 5px;
+    line-height: 1.4;
 }
 
 /* ========================================
@@ -407,26 +504,24 @@ fieldset {
 
 .home-gallery h1 {
     position: absolute;
-    color: black;
-    top: 20rem;
+    color: #ffffff;
+    top: 2rem;
     width: 100%;
     text-align: center;
     opacity: 0.7;
-    background-color: white;
+    background-color: #02488f;
     padding: 16px;
 }
 
 .home-description {
+    color: #0b396c;
+    background-color: #f1f5f9;
+    border-left: #0b396c solid;
+    font-size: 1.25rem;
+    font-weight: 500;
     text-align: center;
-    background-color: #f8f406ce;
-    color: black;
-    border-radius: 1rem;
-    width: 100%;
-    max-width: 45rem;
-    margin: 1rem auto;
-    padding: 1rem;
-    font-size: larger;
-    font-weight: bold;
+    max-width: 650px;
+    margin: 16px auto;
 }
 
 .adventures-gallery {
@@ -436,13 +531,17 @@ fieldset {
     width: 100%;
     gap: 1rem;
     padding: 1rem;
+    background-color: #ecfeff;
+    box-sizing: border-box;
+    border: 2px solid #48CAE4;
+    border-radius: 12px;
 }
 
 .adventures-gallery h2 {
     grid-column: 1/4;
     text-align: center;
     font-size: 2rem;
-    color: #023E8A;
+    color: #0f172a;
 }
 
 .adventures-gallery img {
@@ -450,12 +549,13 @@ fieldset {
     max-width: 264px;
     height: 100%;
     max-height: 16rem;
-    border: black solid;
+    border: #e2e8f0 solid;
     border-radius: 1rem;
+    object-fit: cover;
 }
 
 .adventures-gallery figcaption {
-    color: var(--primary-color);
+    color: #0f172a;
     margin: 1rem;
     font-size: larger;
     font-weight: bold;
@@ -463,8 +563,8 @@ fieldset {
 
 .adventures-gallery p {
     text-align: center;
-    background-color: #f8f406ce;
-    color: black;
+    background-color: #ffffff;
+    color: #334155;
     border-radius: 1rem;
     width: 100%;
     max-width: 45rem;
@@ -496,14 +596,20 @@ fieldset {
     text-align: center;
     padding: 0 10px;
     margin: 1rem;
-    background-color: orange;
-    color: white;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    color: #0b396c;
 }
 
 .information-form label {
     justify-self: end;
     align-self: center;
-    color: var(--primary-color)
+    color: #0f172a;
+    border-radius: 6px;
+}
+
+.information-form ::placeholder {
+    color: #64748b;
 }
 
 .information-form input {
@@ -528,17 +634,17 @@ fieldset {
     width: fit-content;
     margin: 1.5rem auto;
     padding: 12px 25px;
-    background-color: var(--primary-color);
+    background-color: #0b396c;
     color: white;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
     border-radius: 8px;
     text-align: center;
 }
 
 .home-cta:hover {
-    background-color: var(--accent2-color);
-    color: black;
+    background-color: #08294e;
+    transform: translateY(-1px);
 }
 
 /* ========================================
@@ -710,4 +816,105 @@ tbody {
 .trips-cta a:hover {
     background-color: #FFFFFF;
     color: #023E8A;
+}
+
+/* ========================================
+   CONTACT PAGE - VISUAL IMPROVEMENTS
+======================================== */
+
+/* COMPANY INFORMATION */
+
+.company-information h1 {
+    color: #023E8A;
+}
+
+.contact-details {
+    color: #252525;
+}
+
+.contact-details a {
+    color: #023E8A;
+    text-decoration: none;
+}
+
+.contact-details a:hover {
+    color: #0077B6;
+    text-decoration: underline;
+}
+
+/* CONTACT FORM */
+
+form {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E2DC;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 2px solid #48CAE4;
+    border-color: #023E8A;
+}
+
+form fieldset {
+    border: 1px solid #B7E4F0;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+form button {
+    background-color: #023E8A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #FFB703;
+    color: #023E8A;
+}
+
+/* EMPLOYEE PROFILES */
+
+.employee-profile {
+    background-color: #EAF7FA;
+    border: 1px solid #B7E4F0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 2rem 1rem;
+}
+
+.employee-profile h2 {
+    color: #023E8A;
+}
+
+.employee-profile figure {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E2DC;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.employee-profile img {
+    border-radius: 8px;
+}
+
+.employee-profile figcaption {
+    color: #023E8A;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px;
 }
